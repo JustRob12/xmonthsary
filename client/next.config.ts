@@ -16,11 +16,20 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   generateEtags: false,
-  // Handle video files
+  // Handle video and audio files
   async headers() {
     return [
       {
         source: '/flower.mp4',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/song.mp3',
         headers: [
           {
             key: 'Cache-Control',
